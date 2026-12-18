@@ -1,3 +1,4 @@
+/* global E25_ROOT */
 // Démo publique E22. L’application continue même sans le stockage hors ligne.
 (() => {
   const hint = document.getElementById('offline-state');
@@ -19,7 +20,13 @@
   const src = document.currentScript?.src;
   if (!src || !window.isSecureContext || !('serviceWorker' in navigator)) return;
   const dir = new URL('./', src);
-  if (dir.origin !== location.origin || dir.pathname === '/' || !location.pathname.startsWith(dir.pathname)) return;
+  // E25 · le générateur précise l'origine uniquement pour la démo autonome.
+  // Une copie accidentelle sur le site, GitHub Pages ou un autre hôte ne prend
+  // jamais le contrôle de la racine.
+  const dedicated = typeof E25_ROOT !== 'undefined';
+  const allowed = dedicated && (location.origin === E25_ROOT || /^http:\/\/127\.0\.0\.1(?::\d+)?$/.test(location.origin));
+  if (dir.origin !== location.origin || !location.pathname.startsWith(dir.pathname) ||
+      (dedicated ? !allowed || dir.pathname !== '/' : dir.pathname === '/')) return;
   const url = new URL('phone-sw.js', dir);
   function show(next) {
     state = next;
