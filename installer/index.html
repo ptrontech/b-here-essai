@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="B-here">
+  <meta name="referrer" content="no-referrer">
+  <title>Installer B-here</title>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" type="image/png" href="../phone-192.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="./install.css">
+  <script defer src="./install.js"></script>
+  <meta name="mobile-web-app-capable" content="yes">
+  <script defer src="../phone-start.js"></script>
+</head>
+<body>
+  <header>
+    <img width="56" height="56" alt="" src="../phone-192.png">
+    <div class="languages" role="group" id="languages" aria-label="Langue">
+      <button id="lang-fr" type="button" lang="fr" aria-label="Français" aria-pressed="true">FR</button>
+      <button id="lang-en" type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+  </header>
+  <main>
+    <h1 id="heading">B-here sur ton écran d’accueil.</h1>
+    <p id="note">Démo locale sur cet appareil. Utilise des données fictives. Les paiements sont simulés.</p>
+    <section id="guide" hidden>
+      <div class="platforms" id="platforms" role="group" aria-label="Téléphone">
+        <button id="ios" type="button" aria-pressed="true">iPhone</button>
+        <button id="android" type="button" aria-pressed="false">Android</button>
+      </div>
+      <ol id="steps" role="list"></ol>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <button id="install" type="button" hidden>Installer B-here</button>
+    <a id="open-demo" href="../">Ouvrir la démo</a>
+    <p id="offline-state" role="status" aria-live="polite"></p>
+    <details id="privacy">
+      <summary id="privacy-title">Données et connexion</summary>
+      <p id="local-info"></p>
+      <p id="map-info"></p>
+      <p id="network-info"></p>
+    </details>
+    <noscript>Active JavaScript pour ouvrir B-here. Enable JavaScript to open B-here.</noscript>
+  </main>
+  <footer>P-TRON TECH</footer>
+</body>
+</html>
