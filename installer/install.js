@@ -28,6 +28,7 @@
       error: 'Le navigateur n’a pas proposé l’installation. Suis les étapes ci-dessus.',
       privacy: 'Données et connexion',
       local: 'Tes essais ne sont pas transmis aux autres membres. GitHub Pages reçoit ton adresse IP quand il sert la démo. Sur Android, Google ou le fabricant peut préparer l’installation à partir des informations publiques de l’app.',
+      feedback: 'Si le formulaire propose un envoi réel, ton accord et un appui sur « Envoyer » transmettent tes réponses, la langue et la version à P-TRON TECH via Supabase à Zurich. Appareil facultatif. Retours gardés 30 jours, puis purge horaire. Les journaux techniques peuvent contenir ton IP et des informations sur ton navigateur.',
       map: 'En ligne, Esri reçoit la zone affichée sur la carte. Pour trouver un lieu, Open-Meteo, Photon (Komoot) et Nominatim peuvent recevoir la recherche saisie ou la zone. « Itinéraire » ouvre Google Maps avec la destination.',
       network: 'Ouvre l’icône une première fois en ligne. Sur iPhone, la démo peut repartir de zéro. La carte, les recherches en ligne et les liens externes nécessitent une connexion.',
     },
@@ -55,6 +56,7 @@
       error: 'Your browser couldn’t start the installation. Follow the steps above.',
       privacy: 'Data and connectivity',
       local: 'Your demo activity isn’t sent to other members. GitHub Pages receives your IP address when serving the demo. On Android, Google or the device maker may use public app details to prepare the installation.',
+      feedback: 'If feedback is enabled, agreeing and tapping “Send” shares your answers, app language and version with P-TRON TECH via Supabase in Zurich. Device type is optional. Feedback expires after 30 days and is deleted on the next hourly run. Technical logs may include your IP address and browser information.',
       map: 'When online, Esri receives the map area you view. To find a place, Open-Meteo, Photon (Komoot) and Nominatim may receive your search text or the area. “Directions” opens Google Maps with the destination.',
       network: 'Open the app from its icon online the first time. On iPhone, you may start with a fresh demo. Maps, online searches and external links need a connection.',
     },
@@ -97,6 +99,7 @@
     byId('open-demo').textContent = c.open;
     byId('privacy-title').textContent = c.privacy;
     byId('local-info').textContent = c.local;
+    byId('feedback-info').textContent = c.feedback;
     byId('map-info').textContent = c.map;
     byId('network-info').textContent = c.network;
     byId('guide').hidden = Boolean(ready());
