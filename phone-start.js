@@ -63,9 +63,31 @@
     window.addEventListener('pageshow', changed);
     watch();
   }
-  try {
-    show('loading');
-    void navigator.serviceWorker.register(url.href, { scope: dir.href, updateViaCache: 'none' })
-      .then(observe).catch(() => show('online'));
-  } catch { show('online'); }
+  let registered = false;
+  function register() {
+    if (registered) return;
+    registered = true;
+    try {
+      void navigator.serviceWorker.register(url.href, { scope: dir.href, updateViaCache: 'none' })
+        .then(observe).catch(() => show('online'));
+    } catch { show('online'); }
+  }
+  // Le script defer précède Expo : DOMContentLoaded ou load peuvent encore
+  // correspondre à un écran vide. Laisser passer une peinture après l'ouverture.
+  function afterPaint() {
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+      if (window.requestIdleCallback) window.requestIdleCallback(register, { timeout: 1500 });
+      else register();
+    }));
+  }
+  show('loading');
+  if (!window.requestAnimationFrame) register();
+  else if (hint) afterPaint(); // Le guide statique n'exécute pas Expo.
+  else {
+    window.addEventListener('bhere:displayed', afterPaint, { once: true });
+    // Une visite quittée avant la fin de l'ouverture prépare aussi la suivante.
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') register();
+    });
+  }
 })();
